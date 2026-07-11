@@ -16,7 +16,7 @@ Using Sysmon Event Logs together with forensic analysis tools, the attack chain 
 | Category | Windows Endpoint Investigation |
 | Severity | Critical |
 | Status | Closed |
-| Analyst | Adnan Khan |
+| Analyst | Khan Adnan |
 | Investigation Platform | LetsDefend |
 
 ---
@@ -228,19 +228,35 @@ Key findings include:
 
 ## Figure 2 – Event ID 1 Analysis
 
-<img width="975" height="695" alt="image" src="https://github.com/user-attachments/assets/b2d58215-ce33-43bf-8536-57c7ab61eaf7" />
+<img width="784" height="718" alt="image" src="https://github.com/user-attachments/assets/a750fab6-08f0-43c5-b0d8-26c381709727" />
+
+
+<img width="806" height="776" alt="image" src="https://github.com/user-attachments/assets/ad0f3511-0b34-449b-93d4-d6eeeeacecc9" />
+
+
+<img width="1192" height="852" alt="Screenshot 2026-07-11 144611" src="https://github.com/user-attachments/assets/e2172f65-2583-4f10-b2e9-314e0b1c14ef" />
+
+
+
 
 
 ---
 
 ## Figure 3 – Registry Modification
 
-<img width="975" height="694" alt="image" src="https://github.com/user-attachments/assets/ce63d5c1-06ac-4838-bb2a-3b6f54aa5cf5" />
+<img width="778" height="696" alt="image" src="https://github.com/user-attachments/assets/1093b37b-c100-403c-9ef9-67f47fc1fb31" />
+
+
+<img width="1277" height="898" alt="Screenshot 2026-07-11 145242" src="https://github.com/user-attachments/assets/680ed863-7e9e-4d46-b4fb-df919bf3f907" />
 
 
 ---
 
 ## Figure 4 – File Creation Event
+
+<img width="775" height="699" alt="image" src="https://github.com/user-attachments/assets/00056ba4-e895-4cc9-9cc5-ca36dabffc2e" />
+
+<img width="1272" height="902" alt="image" src="https://github.com/user-attachments/assets/6fce4a1a-0a9f-43f7-a2ba-0bd440e116b1" />
 
 
 
@@ -248,10 +264,50 @@ Key findings include:
 
 ## Figure 5 – Elevated PowerShell Execution
 
+<img width="812" height="558" alt="image" src="https://github.com/user-attachments/assets/fe1901fa-1ba7-4b24-b657-9bab293c249c" />
+
+
 
 ---
 
 ## Figure 6 – Attack Timeline
+
+```text
+IDM.exe
+   │
+   ▼
+cmd.exe
+   │
+   ▼
+fodhelper.exe
+   │
+   ▼
+Registry Modification
+(HKCU\Software\Classes\
+ms-settings\shell\open\command)
+   │
+   ▼
+Privilege Escalation
+   │
+   ▼
+mimikatz.exe
+   │
+   ▼
+OS Credential Dumping
+(T1003)
+   │
+   ▼
+powershell.exe
+(High Integrity)
+   │
+   ▼
+Download Second-Stage Payload
+   │
+   ▼
+Execute Payload
+```
+
+
 
 
 
@@ -262,4 +318,4 @@ Key findings include:
 - Microsoft Sysmon Documentation
 - MITRE ATT&CK Framework
 - Eric Zimmerman Forensic Tools
-- Event Log Explorer
+- Event Log viewer
