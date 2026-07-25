@@ -18,6 +18,6 @@ Each case follows a professional SOC analyst methodology including:
 
 | Case | Status |
 |------|--------|
-| Case 01 – Phishing Email Investigation | ✅ Completed |
-| Case 02 – Windows Investigation | Coming Soon |
+| Case 01 – Phishing Email Investigation |  Completed |
+| Case 02 – Windows Investigation | Completed |
 | Case 03 – Network Investigation | Coming Soon |
